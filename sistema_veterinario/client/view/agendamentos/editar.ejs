@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="text-center">Editar Agendamento - Clínica VetCare</h1>
+        <div class="d-flex flex-column">
+            <form action="/agendamentos/editar/<%= agendamento.id_agendamento %>" method="post">
+
+                
+                <div class="form-group">
+                    <label for="data_agendamento"> Data: </label>
+                    <input type="date" name="data_agendamento" id="data_agendamento" value="<%= agendamento.data_agendamento %>" required>
+                </div>
+
+               
+                <div class="form-group">
+                    <label for="horario"> Horário: </label>
+                    <input type="time" name="horario" id="horario" value="<%= agendamento.horario %>" readonly>
+                </div>
+
+               
+                <div class="form-group">
+                    <label for="motivo"> Motivo: </label>
+                    <input type="text" name="motivo" id="motivo" value="<%= agendamento.motivo %>" readonly>
+                </div>
+
+               
+                <button type="submit" class="btn-subtle theme-accent mt-3"> Salvar Alterações </button>
+            </form>
+        </div>
+    </main>
+
+<%- include('../partials/footer') %>

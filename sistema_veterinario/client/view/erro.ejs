@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<main class="login-container flex-grow-1">
+    <div class="card card-dialog text-center">
+        <h2 class="mt-0"> Ops! Algo deu errado na Clínica Veterinaria </h2>
+        
+         <p class="text-principal fs-5 my-3">
+            <%= mensagem %>
+         </p>
+
+          <% if (typeof erro !== 'undefined' && erro) { %>
+            <p class="text-principal fs-5 my-3">
+                  <%= erro %>  
+            </p>
+
+         <% } %>
+
+         <button onclick="window.history.back()" class="btn btn-warning text-dark w-100 mt-3">
+            voltar
+         </button>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

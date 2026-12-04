@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+
+        <h1>Cadastro de Agendamento - Clínica VetCare</h1>
+
+        <div class="d-flex flex-column">
+
+            
+            <form action="/agendamentos/cadastrar" method="post">
+
+               
+                <div class="form-group">
+                    <label for="data_agendamento">Data:</label>
+                    <input type="date" name="data_agendamento" id="data_agendamento" required class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="horario">Horário:</label>
+                    <input type="time" name="horario" id="horario" required class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="motivo">Motivo:</label>
+                    <input type="text" name="motivo" id="motivo" required class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="id_pet">Pet (Tutor):</label>
+                    <select name="id_pet" id="id_pet" required class="form-control">
+                        <option value="">Selecione um pet</option>
+                        <% listaPets.forEach( pet => { %>
+                            <option value="<%= pet.id_pet %>">
+                                <%= pet.nome %> (<%= pet.especie %>) - Tutor: <%= pet.nome_tutor %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-subtle theme-accent mt-3">
+                    Cadastrar
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+<%- include('../partials/footer') %>

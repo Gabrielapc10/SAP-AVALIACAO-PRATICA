@@ -1,0 +1,58 @@
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="text-center">
+            Pets Cadastrados - Clínica VetCare
+        </h1>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+           
+            <a href="/pets/cadastrar">
+                <button class="btn-solid theme-accent"> + Novo pet </button>
+            </a>
+
+            <form action="/pets" method="get" class="d-flex gap-2">
+                <input type="text" name="busca" placeholder="Buscar por nome do pet ou tutor" value="<%= typeof busca !== 'undefined' ? busca : '' %>">
+                <button type="submit" class="btn-solid theme-accent"> Buscar </button>
+            </form>
+        </div>
+
+        
+          <table class="table mt-4 table-bordered border-danger">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Espécie</th>
+                    <th scope="col">Raça</th>
+                    <th scope="col">Idade</th>
+                    <th scope="col">Tutor</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                
+                <% listaPets.forEach( pet => { %>
+                
+                     <tr>
+                        <td> <%= pet.id_pet %> </td>
+                        <td> <%= pet.nome %> </td>
+                        <td> <%= pet.especie %> </td>
+                        <td> <%= pet.raca %> </td>
+                        <td> <%= pet.idade %> </td>
+                        <td> <%= pet.nome_tutor %> </td>
+                        <td class="d-flex justify-content-center gap-3">
+                    
+                             <form action="/pets/deletar/<%= pet.id_pet %>" method="post" onsubmit="return confirm('Deseja realmente excluir esse pet?')">
+                                <button type="submit" class="btn-solid theme-danger"> Excluir </button>
+                             </form>
+
+                        </td>
+                     </tr>
+                <% }) %>
+            </tbody>
+          </table>
+    </main>
+
+<%- include('../partials/footer') %>
